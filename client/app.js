@@ -1,0 +1,61 @@
+const API_URL = "http://localhost:3000/api/expenses";
+const list = document.getElementById("expense-list");
+const form = document.getElementById("expense-form");
+
+async function loadExpenses() {
+  const response = await fetch(API_URL);
+  const expenses = await response.json();
+
+  list.innerHTML = "";
+
+  expenses.forEach((expense) => {
+    const item = document.createElement("li");
+    item.textContent = `${expense.date} - ${expense.title} (${expense.category}): $${expense.amount.toFixed(2)} `;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => deleteExpense(expense.id));
+
+    item.appendChild(deleteBtn);
+    list.appendChild(item);
+  });
+}
+
+async function addExpense(event) {
+  event.preventDefault();
+
+  const newExpense = {
+    title: document.getElementById("title").value,
+    amount: Number(document.getElementById("amount").value),
+    category: document.getElementById("category").value,
+    date: document.getElementById("date").value,
+  };
+
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(newExpense),
+  });
+
+  if (!response.ok) {
+    alert("Could not save the expense");
+    return;
+  }
+
+  form.reset();
+  loadExpenses();
+}
+
+async function deleteExpense(id) {
+  const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+
+  if (!response.ok) {
+    alert("Could not delete the expense");
+    return;
+  }
+
+  loadExpenses();
+}
+
+form.addEventListener("submit", addExpense);
+loadExpenses();

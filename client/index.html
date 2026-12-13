@@ -26,8 +26,20 @@
   </form>
 
   <h2>Your expenses</h2>
-  <ul id="expense-list"></ul>
 
+<div class="toolbar">
+  <select id="filter-category">
+    <option value="">All categories</option>
+    <option value="Food">Food</option>
+    <option value="Transport">Transport</option>
+    <option value="Bills">Bills</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Other">Other</option>
+  </select>
+  <strong id="total">Total: $0.00</strong>
+</div>
+
+<ul id="expense-list"></ul>
   <script src="app.js"></script>
 </body>
 </html>

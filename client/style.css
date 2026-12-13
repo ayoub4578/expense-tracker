@@ -78,3 +78,9 @@ li button {
 li button:hover {
   background: #b91c1c;
 }
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}

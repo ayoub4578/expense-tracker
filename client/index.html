@@ -9,6 +9,20 @@
 <body>
   <h1>Expense Tracker</h1>
 
+  <section id="auth-section">
+  <h2>Login or register</h2>
+  <form id="auth-form">
+    <input type="email" id="auth-email" placeholder="Email" required />
+    <input type="password" id="auth-password" placeholder="Password (min 6 characters)" required />
+    <button type="submit">Login</button>
+    <button type="button" id="register-btn">Register</button>
+  </form>
+  <p id="auth-message"></p>
+</section>
+
+<section id="app-section" hidden>
+  <button type="button" id="logout-btn">Logout</button>
+
   <h2>Add an expense</h2>
   <form id="expense-form">
     <input type="text" id="title" placeholder="Title (e.g. Coffee)" required />

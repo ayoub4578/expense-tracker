@@ -96,3 +96,15 @@ li .edit-btn {
 li .edit-btn:hover {
   background: #15803d;
 }
+#auth-section {
+  margin-bottom: 24px;
+}
+
+#auth-message {
+  color: #dc2626;
+}
+
+#logout-btn {
+  background: #6b7280;
+  margin-bottom: 8px;
+}

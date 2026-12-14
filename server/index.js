@@ -67,7 +67,7 @@ app.post("/api/auth/login", (req, res) => {
     expiresIn: "7d",
   });
 
-  res.json({ token });
+ res.json({ token, email: user.email });
 });
 
 // Get my expenses

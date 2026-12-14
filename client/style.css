@@ -1,110 +1,306 @@
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --green: #16a34a;
+  --green-dark: #15803d;
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  color: #222;
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 0 16px;
-}
-
-h1 {
-  text-align: center;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  line-height: 1.5;
 }
 
 h2 {
-  margin-top: 32px;
+  font-size: 1.05rem;
+  margin: 28px 0 12px;
 }
 
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-box[hidden] {
+  display: none;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#user-email {
+  font-size: 14px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#logout-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 7px 14px;
+}
+
+#logout-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Cards ---------- */
+#auth-section,
+#expense-form {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+#auth-section h2 {
+  margin-top: 0;
+}
+
+/* ---------- Forms ---------- */
 form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  background: white;
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  gap: 12px;
+}
+
+#auth-form input {
+  grid-column: span 2;
 }
 
 input,
 select {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: var(--text);
 }
 
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ---------- Buttons ---------- */
 button {
-  padding: 10px 14px;
+  padding: 10px 16px;
   border: none;
-  border-radius: 6px;
-  background: #2563eb;
+  border-radius: 8px;
+  background: var(--primary);
   color: white;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
 }
 
 button:hover {
-  background: #1d4ed8;
+  background: var(--primary-dark);
 }
 
-form button {
+button:active {
+  transform: scale(0.98);
+}
+
+#expense-form button {
   grid-column: span 2;
 }
 
-ul {
-  list-style: none;
-  padding: 0;
-}
-
-li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+#register-btn {
   background: white;
-  padding: 12px 16px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  color: var(--primary);
+  border: 1px solid var(--primary);
 }
 
-li button {
-  background: #dc2626;
+#register-btn:hover {
+  background: #eef2ff;
 }
 
-li button:hover {
-  background: #b91c1c;
+#auth-message {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--red);
 }
+
+/* ---------- Toolbar ---------- */
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 12px;
 }
-li div {
+
+.toolbar select {
+  width: auto;
+}
+
+#total {
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+/* ---------- Expense list ---------- */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info strong {
+  display: block;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.amount {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.actions {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
+}
+
+li button {
+  padding: 6px 12px;
+  background: var(--red);
+}
+
+li button:hover {
+  background: var(--red-dark);
 }
 
 li .edit-btn {
-  background: #16a34a;
+  background: var(--green);
 }
 
 li .edit-btn:hover {
-  background: #15803d;
-}
-#auth-section {
-  margin-bottom: 24px;
+  background: var(--green-dark);
 }
 
-#auth-message {
-  color: #dc2626;
+#empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px;
 }
 
-#logout-btn {
-  background: #6b7280;
-  margin-bottom: 8px;
+/* ---------- Category badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.badge-food { background: #ffedd5; color: #c2410c; }
+.badge-transport { background: #dbeafe; color: #1d4ed8; }
+.badge-bills { background: #fee2e2; color: #b91c1c; }
+.badge-shopping { background: #fce7f3; color: #be185d; }
+.badge-other { background: #e2e8f0; color: #475569; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 520px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  #auth-form input,
+  #expense-form button {
+    grid-column: auto;
+  }
+
+  li {
+    flex-wrap: wrap;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar select {
+    width: 100%;
+  }
 }

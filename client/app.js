@@ -9,8 +9,12 @@ const authPassword = document.getElementById("auth-password");
 const authMessage = document.getElementById("auth-message");
 const registerBtn = document.getElementById("register-btn");
 const logoutBtn = document.getElementById("logout-btn");
+const userBox = document.getElementById("user-box");
+const userEmailEl = document.getElementById("user-email");
+const avatarEl = document.getElementById("avatar");
 
 const list = document.getElementById("expense-list");
+const emptyState = document.getElementById("empty-state");
 const form = document.getElementById("expense-form");
 const filterSelect = document.getElementById("filter-category");
 const totalEl = document.getElementById("total");
@@ -32,12 +36,17 @@ function authHeaders() {
 }
 
 function showApp() {
+  const email = localStorage.getItem("email") || "My account";
+  userEmailEl.textContent = email;
+  avatarEl.textContent = email.charAt(0);
+  userBox.hidden = false;
   authSection.hidden = true;
   appSection.hidden = false;
   loadExpenses();
 }
 
 function showLogin() {
+  userBox.hidden = true;
   authSection.hidden = false;
   appSection.hidden = true;
 }
@@ -58,6 +67,7 @@ async function authRequest(path) {
   const data = await response.json();
 
   if (!response.ok) {
+    authMessage.style.color = "#dc2626";
     authMessage.textContent = data.error || "Something went wrong";
     return null;
   }
@@ -70,6 +80,7 @@ async function login(event) {
   const data = await authRequest("login");
   if (data) {
     localStorage.setItem("token", data.token);
+    localStorage.setItem("email", data.email);
     authForm.reset();
     showApp();
   }
@@ -80,13 +91,12 @@ async function register() {
   if (data) {
     authMessage.style.color = "#16a34a";
     authMessage.textContent = "Registered! Now click Login.";
-  } else {
-    authMessage.style.color = "#dc2626";
   }
 }
 
 function logout() {
   localStorage.removeItem("token");
+  localStorage.removeItem("email");
   allExpenses = [];
   showLogin();
 }
@@ -111,14 +121,34 @@ function renderExpenses() {
     : allExpenses;
 
   list.innerHTML = "";
+  emptyState.hidden = visible.length > 0;
 
   visible.forEach((expense) => {
     const item = document.createElement("li");
 
-    const text = document.createElement("span");
-    text.textContent = `${expense.date} - ${expense.title} (${expense.category}): $${expense.amount.toFixed(2)}`;
+    const info = document.createElement("div");
+    info.className = "info";
 
-    const buttons = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = expense.title;
+
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = expense.date;
+
+    const badge = document.createElement("span");
+    badge.className = `badge badge-${expense.category.toLowerCase()}`;
+    badge.textContent = expense.category;
+    meta.appendChild(badge);
+
+    info.append(title, meta);
+
+    const amount = document.createElement("span");
+    amount.className = "amount";
+    amount.textContent = `$${expense.amount.toFixed(2)}`;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
 
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
@@ -129,8 +159,8 @@ function renderExpenses() {
     deleteBtn.textContent = "Delete";
     deleteBtn.addEventListener("click", () => deleteExpense(expense.id));
 
-    buttons.append(editBtn, deleteBtn);
-    item.append(text, buttons);
+    actions.append(editBtn, deleteBtn);
+    item.append(info, amount, actions);
     list.appendChild(item);
   });
 
